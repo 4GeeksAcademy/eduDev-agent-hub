@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es" class="bg-slate-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panel administrativo de AgentHub para la gestión de agentes de IA."
+    />
+    <title>AgentHub | Administración</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "selector",
+      };
+    </script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div class="min-h-screen md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside class="border-b border-slate-200 bg-slate-900 text-slate-100 md:sticky md:top-0 md:h-screen md:border-b-0 md:border-r md:border-slate-700">
+        <div class="flex h-full flex-col p-4">
+          <a href="#dashboard" class="mb-8 flex items-center gap-3 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500 text-lg font-bold">A</span>
+            <span>
+              <span class="block text-base font-semibold">AgentHub</span>
+              <span class="block text-xs text-slate-400">Administración</span>
+            </span>
+          </a>
+
+          <nav aria-label="Navegación principal" class="space-y-1">
+            <button type="button" data-section="dashboard" aria-current="page" class="flex w-full items-center gap-3 rounded-lg bg-sky-500 px-3 py-2.5 text-left text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-sky-300">Dashboard</button>
+            <button type="button" data-section="users" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300">Gestión de usuarios</button>
+            <button type="button" data-section="agents" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300">Gestión de agentes</button>
+            <button type="button" data-section="skills" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300">Skills</button>
+            <button type="button" data-section="contracts" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300">Contrataciones de agentes</button>
+            <button type="button" data-section="errors" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300">Log de errores</button>
+          </nav>
+
+          <p class="mt-auto px-3 pt-8 text-xs text-slate-400">Centro de control operativo</p>
+        </div>
+      </aside>
+
+      <div class="min-w-0">
+        <header class="sticky top-0 z-10 flex min-h-16 items-center justify-between border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 md:px-8">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Operaciones</p>
+            <h1 class="text-lg font-semibold text-slate-900 dark:text-white">Panel administrativo</h1>
+          </div>
+          <button id="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false" class="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+            Cambiar tema
+          </button>
+        </header>
+
+        <main class="mx-auto max-w-7xl p-4 md:p-8">
+          <section id="dashboard" aria-labelledby="dashboard-title">
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p class="text-sm font-medium text-sky-700 dark:text-sky-400">Resumen operativo</p>
+                <h2 id="dashboard-title" class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard</h2>
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Actualizado para la revisión mensual</p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex items-start justify-between gap-3"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">Ingresos totales mensuales</p><span aria-hidden="true" class="rounded-lg bg-emerald-100 px-2 py-1 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">$</span></div>
+                <p class="mt-3 text-3xl font-bold text-slate-900 dark:text-white">$24.800</p>
+                <p class="mt-2 text-sm text-emerald-700 dark:text-emerald-400">+8,2% frente al mes anterior</p>
+              </article>
+              <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex items-start justify-between gap-3"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pérdidas por descuentos y cupones</p><span aria-hidden="true" class="rounded-lg bg-amber-100 px-2 py-1 text-amber-700 dark:bg-amber-950 dark:text-amber-300">%</span></div>
+                <p class="mt-3 text-3xl font-bold text-slate-900 dark:text-white">$1.240</p>
+                <p class="mt-2 text-sm text-amber-700 dark:text-amber-400">5,0% de los ingresos</p>
+              </article>
+              <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex items-start justify-between gap-3"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">Agentes activos entre clientes</p><span aria-hidden="true" class="rounded-lg bg-sky-100 px-2 py-1 text-sky-700 dark:bg-sky-950 dark:text-sky-300">◉</span></div>
+                <p class="mt-3 text-3xl font-bold text-slate-900 dark:text-white">18</p>
+                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">En 12 organizaciones</p>
+              </article>
+              <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex items-start justify-between gap-3"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">Agentes con fallos</p><span aria-hidden="true" class="rounded-lg bg-rose-100 px-2 py-1 text-rose-700 dark:bg-rose-950 dark:text-rose-300">!</span></div>
+                <p class="mt-3 text-3xl font-bold text-rose-700 dark:text-rose-400">3</p>
+                <p class="mt-2 text-sm text-rose-700 dark:text-rose-400">Requieren revisión</p>
+              </article>
+            </div>
+
+            <article class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div class="mb-5">
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Actividad semanal</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Ejecuciones y actividad de los agentes durante los últimos siete días.</p>
+              </div>
+              <div role="img" aria-label="Marcador de posición para actividad semanal" class="flex min-h-64 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 text-center dark:border-slate-700 dark:bg-slate-950">
+                <div>
+                   <p class="text-sm font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">Marcador de actividad semanal</p>
+                  <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">La visualización semanal se incorporará en una integración posterior.</p>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section id="users" aria-labelledby="users-title" class="hidden">
+            <div class="mb-6">
+              <p class="text-sm font-medium text-sky-700 dark:text-sky-400">Administración</p>
+              <h2 id="users-title" class="text-2xl font-bold text-slate-900 dark:text-white">Gestión de usuarios</h2>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <table class="min-w-full text-left text-sm">
+                <caption class="sr-only">Usuarios registrados en AgentHub</caption>
+                <thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"><tr><th scope="col" class="px-5 py-4">Nombre</th><th scope="col" class="px-5 py-4">Email</th><th scope="col" class="px-5 py-4">Plan</th><th scope="col" class="px-5 py-4">Estado</th><th scope="col" class="px-5 py-4"><span class="sr-only">Acciones</span></th></tr></thead>
+                <tbody id="users-list" class="divide-y divide-slate-200 dark:divide-slate-800"><tr><td colspan="5" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">Los usuarios se cargarán aquí.</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="agents" aria-labelledby="agents-title" class="hidden">
+            <div class="mb-6"><p class="text-sm font-medium text-sky-700 dark:text-sky-400">Catálogo operativo</p><h2 id="agents-title" class="text-2xl font-bold text-slate-900 dark:text-white">Gestión de agentes</h2></div>
+            <div id="agents-list" class="grid gap-4 md:grid-cols-2"><p class="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Los agentes se cargarán aquí.</p></div>
+          </section>
+
+          <section id="skills" aria-labelledby="skills-title" class="hidden">
+            <div class="mb-6"><p class="text-sm font-medium text-sky-700 dark:text-sky-400">Capacidades disponibles</p><h2 id="skills-title" class="text-2xl font-bold text-slate-900 dark:text-white">Skills</h2></div>
+            <p class="mb-4 rounded-lg border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-100">Una skill es una capacidad que se puede asignar a un agente, por ejemplo, navegación web o lectura de documentos.</p>
+            <div id="skills-list" class="grid gap-4 md:grid-cols-2"><p class="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Las skills se cargarán aquí.</p></div>
+          </section>
+
+          <section id="contracts" aria-labelledby="contracts-title" class="hidden">
+            <div class="mb-6"><p class="text-sm font-medium text-sky-700 dark:text-sky-400">Asignaciones activas</p><h2 id="contracts-title" class="text-2xl font-bold text-slate-900 dark:text-white">Contrataciones de agentes</h2></div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <table class="min-w-full text-left text-sm"><caption class="sr-only">Contrataciones de agentes</caption><thead class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"><tr><th scope="col" class="px-5 py-4">Cliente</th><th scope="col" class="px-5 py-4">Agente</th><th scope="col" class="px-5 py-4">Skills</th><th scope="col" class="px-5 py-4">Fechas</th><th scope="col" class="px-5 py-4">Importe</th><th scope="col" class="px-5 py-4"><span class="sr-only">Acciones</span></th></tr></thead><tbody id="contracts-list" class="divide-y divide-slate-200 dark:divide-slate-800"><tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">Las contrataciones se cargarán aquí.</td></tr></tbody></table>
+            </div>
+          </section>
+
+          <section id="errors" aria-labelledby="errors-title" class="hidden">
+            <div class="mb-6"><p class="text-sm font-medium text-sky-700 dark:text-sky-400">Supervisión técnica</p><h2 id="errors-title" class="text-2xl font-bold text-slate-900 dark:text-white">Log de errores</h2></div>
+            <div id="errors-list" class="space-y-3"><p class="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">Los errores se cargarán aquí.</p></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="modal-host" aria-live="polite"></div>
+    <div id="confirmation-host" aria-live="assertive"></div>
+    <div id="status-host" aria-live="polite" class="sr-only"></div>
+  </body>
+</html>
